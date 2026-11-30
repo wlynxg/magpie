@@ -310,6 +310,24 @@ with one on names no routing, and the mode paragraph says how to get one
 (`LONE`). The header is drawn again when the groups come in (`headOf`).
 See `routing-mode-goes.test.cjs`.
 
+### Multi-account routing explanations
+
+The Several accounts or keys rows (`renderPools` in
+[`plugins/routing/client.js`](../../internal/gui/assets/plugins/routing/client.js))
+explain each Routing, Stays and Rate limited option when hovered or reached
+by keyboard, using the existing `segsSay` and `settingshints.js` card.
+The text is the option's own, including unselected and plugin-provided
+routings, and reuses the provider editor's translated explanations; API
+keys get the key-specific Quota first explanation. Each button references
+its own description with `aria-describedby`; the selected explanation also
+remains in the row for the stylesheet's inline presentation.
+Hover and focus save nothing; a click or Enter keeps the existing save
+behavior, and the selected description follows the choice. The card takes
+no pointer events, and the account-list title stays on the provider's name
+rather than over its controls (#3785).
+`routing-pool-hints.test.cjs` covers all five languages, Chromium and
+WebKit, wide light desktop windows and narrow dark browser windows.
+
 ### Routing group editor's member logos
 
 A group's editor (`.rt-gedit` in
